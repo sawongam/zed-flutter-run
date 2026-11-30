@@ -1,3 +1,8 @@
+// Each test starts the fake adapter from source through a shell shim, which
+// can take well over 20 s on a loaded Windows runner.
+@Timeout(Duration(minutes: 2))
+library;
+
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
@@ -179,7 +184,7 @@ void main() {
   Future<Map<String, Object?>> waitForSession(
     bool Function(Map<String, Object?>) test,
   ) async {
-    final end = DateTime.now().add(const Duration(seconds: 20));
+    final end = DateTime.now().add(const Duration(seconds: 60));
     while (DateTime.now().isBefore(end)) {
       for (final f in sessionFiles()) {
         try {
@@ -191,7 +196,9 @@ void main() {
       }
       await Future<void>.delayed(const Duration(milliseconds: 20));
     }
-    throw TimeoutException('No matching session file. Files: $sessionFiles');
+    throw TimeoutException(
+      'No matching session file. Files: ${sessionFiles()}',
+    );
   }
 
   group('startup failure responder', () {
