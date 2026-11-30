@@ -72,6 +72,28 @@ void main() {
       ]);
     });
 
+    test('an empty chunk mid-message changes nothing', () {
+      final decoder = DapFrameDecoder();
+      final bytes = frame({'seq': 4});
+      final cut = bytes.length ~/ 2;
+      expect(decoder.add(bytes.sublist(0, cut)), isEmpty);
+      expect(decoder.add(const []), isEmpty);
+      expect(decoder.add(bytes.sublist(cut)), [
+        {'seq': 4},
+      ]);
+    });
+
+    test('skips header lines without a colon', () {
+      final body = utf8.encode('{"seq":5}');
+      final bytes = [
+        ...ascii.encode('garbage\r\nContent-Length: ${body.length}\r\n\r\n'),
+        ...body,
+      ];
+      expect(DapFrameDecoder().add(bytes), [
+        {'seq': 5},
+      ]);
+    });
+
     test('throws on a missing Content-Length', () {
       expect(
         () => DapFrameDecoder().add(ascii.encode('X-Other: 1\r\n\r\n{}')),

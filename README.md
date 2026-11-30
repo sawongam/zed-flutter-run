@@ -177,7 +177,7 @@ The first three are Zed's own keys. The last three come from `flutter_run keymap
 | Problem | Fix |
 |---|---|
 | `flutter_run: command not found` | The pub cache `bin` folder is not on your `PATH`. See [step 1](#step-1-install-flutter_run). |
-| Zed says it cannot find `flutter_run` | Start Zed from a terminal (`zed .`) so it gets your `PATH`. |
+| Zed says it cannot find `flutter_run` | Start Zed from a terminal (`zed .`) so it gets your `PATH`, or set the tool's path in [Zed settings](docs/CONFIGURATION.md#zed-settings). |
 | `Target file "lib/main.dart" not found` | Your app starts from another file. Run `flutter_run init` again, or set `program` in `.zed/debug.json`. |
 | Hot reload or restart keys do nothing | Is a debug session running? Did you run `flutter_run keymap` and `flutter_run init`? If you just changed keys, restart Zed. On laptops, F keys may need Fn. |
 | Saving does not reload | Only `lib/` and the folders `init` found are watched. With Zed's autosave on, the reload already happened before you pressed Ctrl+S. |
