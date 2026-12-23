@@ -3,24 +3,24 @@
 
 pub const PINNED_SHA256: &[(&str, &str)] = &[
     (
-        "flutter_run-v0.1.4-linux-arm64",
-        "28d452fd18370b7687e8f095586b144a08fb8b33e1c0efe01e4c6f14f7c8f7fe",
+        "flutter_run-v0.1.5-linux-arm64",
+        "b573137b08dae7d74788df0e2a40445d18f76f8eecb56201cca086578a48af0f",
     ),
     (
-        "flutter_run-v0.1.4-linux-x64",
-        "f9cf755ce2b05ac6c5a8faf3cb22508bf1235b62ff9a41e96becd0661c47db11",
+        "flutter_run-v0.1.5-linux-x64",
+        "0282b9f8927163d5d7fa4ff47a2deefc13fff15cc49604f4d3f55058159ae09b",
     ),
     (
-        "flutter_run-v0.1.4-macos-arm64",
-        "96c567509b091255a6babe668d3429f8b9487ca0a1aff8e9e253435718f2c0fa",
+        "flutter_run-v0.1.5-macos-arm64",
+        "ef635a4fbd55cfb630c91abb0a9ec98f2f1853fe8f43b31d0d874970adf95029",
     ),
     (
-        "flutter_run-v0.1.4-macos-x64",
-        "652b28d8a493e222272ca03920e6d82d55ae943da02f45f68c15652cf7bc016b",
+        "flutter_run-v0.1.5-macos-x64",
+        "5f58e327553a2199a32a22911e22be027058881407caad198d52362e2ed183a4",
     ),
     (
-        "flutter_run-v0.1.4-windows-x64.exe",
-        "b7c75fe4019b309e791d85a53f8a4d591d048177a35dc1146ea61184e95d812a",
+        "flutter_run-v0.1.5-windows-x64.exe",
+        "44ab1adb198458de8228348f43a5830d1c0647ce1b376f6e97e75c60b2c8e286",
     ),
 ];
 
