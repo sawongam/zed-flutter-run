@@ -170,6 +170,7 @@ class DapSessionHost {
         stableSnapshotInterval: env.isWindows
             ? const Duration(seconds: 30)
             : const Duration(seconds: 20),
+        colorOutput: (env.environment['NO_COLOR'] ?? '').isEmpty,
       ),
       rewriter: LaunchRewriter(
         isSafeDeviceId: safeIdPattern.hasMatch,

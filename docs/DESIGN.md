@@ -104,6 +104,10 @@ Every command colours its output: headings, keys and flags, success in green, wa
 
 `package:args` prints help with `print()`, which goes around `Console`. The runner runs each command in a zone that sends `print()` through `Console` and `styleUsage`, so help gets the same colour rules and tests can see it. Nothing else in the tool calls `print()`.
 
+## The proxy colours the app's output in the debug console
+
+Zed's debug console renders ANSI colour, but the Flutter debug adapter sends logcat lines, error reports and stderr as plain text, so a wall of `D/` lines hides the one `E/` that matters. The proxy already sees every `output` event, so it adds colour there, one line at a time, without changing the words. It follows the same rules as command colour: it only highlights, it never touches text that brings its own colour codes (our notices, `package:logger`), and `NO_COLOR` turns it off. Unlike a command, the console is not a terminal, so there is no terminal check; `colorOutput: false` in the launch entry is the opt-out. Error reports are matched by Flutter's header and closing rule rather than by category, because Flutter prints them on stdout (on Android through `I/flutter`). The patterns are only for formats Flutter prints today; a line that matches none is sent as it came.
+
 ## Inside the Dart tool
 
 - **Modules do not import each other.** Each folder under `cli/lib/src/` imports only `common/` and itself. `cli/lib/src/cli/` is the one place that wires them together. A test (`cli/test/unit/architecture_test.dart`) enforces this.

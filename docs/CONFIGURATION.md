@@ -24,6 +24,7 @@ These keys are read by `flutter_run` and removed before the request goes to the 
 | `reloadOnSaveDebounceMs` | `200` | Wait after the last change, 10 to 5000. |
 | `openDevTools` | `never` | Page to open in the browser when the app starts: `never`, `inspector`, `performance`, `cpu-profiler`, `memory`, `network`, `logging`. Needs DDS, so it does not work with `--no-dds`. |
 | `logFile` | | Write the proxy's debug log and DAP traffic here. The name must end in `.log`, the folder must already exist, and the file is created owner-only. |
+| `colorOutput` | `true` | Colour the app's output in the Console: Android logcat lines by level (`E/` and `F/` red, `W/` yellow, `V/` and `D/` dimmed), Flutter error reports and `stderr` in red. Output that already has colour codes is left alone. `false` turns it off. `NO_COLOR` also turns it off. |
 
 Reload on save watches `lib/` (and `bin/` for Dart programs) plus the folders named by `reloadOnSaveGlobs`. It ignores `build/`, `.dart_tool/`, `ios/` and dot-folders. Edits in sibling path packages do not trigger it.
 
@@ -107,7 +108,7 @@ Zed only asks a locator when the language of the open file lists the adapter, so
 | `FLUTTER_RUN_LOG` | Log file. Same rules as `logFile`: `.log` suffix, existing folder, owner-only. |
 | `FLUTTER_RUN_LOG_LEVEL` | `error`, `warn`, `info` (default), `debug` or `trace`. |
 | `FLUTTER_RUN_STATE_DIR` | Per-user state folder (saved device, session files). Must be writable by you only. |
-| `NO_COLOR` | Any non-empty value turns colour off. |
+| `NO_COLOR` | Any non-empty value turns colour off, for commands and for the app's output in the debug console (`colorOutput`). |
 | `FORCE_COLOR` | Any value except `0` turns colour on even when the output is a pipe. `NO_COLOR` wins over it. |
 
 Command output is coloured only when it goes to a terminal and `TERM` is not `dumb`. Stdout and stderr are decided separately, so `flutter_run devices | cat` has no escape codes. `--json` output, `devtools --print` and the JSON that `init` and `keymap` show are never coloured, so they can be copied as they are.

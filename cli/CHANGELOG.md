@@ -2,6 +2,10 @@
 
 This project follows [Semantic Versioning](https://semver.org/). The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.1.5]
+
+- The app's output in the debug console is coloured: Android logcat lines by level (`E/` and `F/` red, `W/` yellow, `V/` and `D/` dimmed), Flutter error reports and `stderr` in red. Output that already has colour codes is left alone. Turn it off with `"colorOutput": false` in `debug.json` or with `NO_COLOR`.
+
 ## [0.1.4]
 
 - Every command now uses colour in a terminal, not only `doctor`, `devices` and error lines. This covers `help` and `--help` (headings, flags, command names and exit codes), `init`, `keymap`, `select-device`, `emulators`, `reload`, `restart`, `status` and `devtools`. The text is the same as before, and the colour rules have not changed.

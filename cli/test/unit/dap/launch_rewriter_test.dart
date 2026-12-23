@@ -16,7 +16,7 @@ LaunchRewriter rewriter({
 
 void main() {
   group('LaunchRewriter own keys', () {
-    test('ownKeys has the twelve documented keys', () {
+    test('ownKeys has the thirteen documented keys', () {
       expect(LaunchRewriter.ownKeys, {
         'flutterSdkPath',
         'deviceId',
@@ -25,6 +25,7 @@ void main() {
         'reloadOnSaveDebounceMs',
         'openDevTools',
         'logFile',
+        'colorOutput',
         'useFvm',
         'adapter',
         'label',
