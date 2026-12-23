@@ -60,6 +60,7 @@ class LaunchRewriter {
     'reloadOnSaveDebounceMs',
     'openDevTools',
     'logFile',
+    'colorOutput',
     'useFvm',
     'adapter',
     'label',

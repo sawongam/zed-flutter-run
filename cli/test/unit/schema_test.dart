@@ -176,8 +176,7 @@ void main() {
     expect(missing, isEmpty);
     // adapter and label are declared too.
     expect(properties, containsAll(['adapter', 'label']));
-    // The keys are the twelve of plan section 4.2.
-    expect(LaunchRewriter.ownKeys, hasLength(12));
+    expect(LaunchRewriter.ownKeys, hasLength(13));
     expect(LaunchRewriter.ownKeys, containsAll(['flutterMode', 'platform']));
   });
 

@@ -280,6 +280,12 @@
         "/tmp/flutter_run.log"
       ],
       "x-support": "implemented"
+    },
+    "colorOutput": {
+      "type": "boolean",
+      "description": "Colour the app's output in the debug console: logcat lines by level, Flutter errors and stderr in red. NO_COLOR turns it off too.",
+      "default": true,
+      "x-support": "implemented"
     }
   },
   "allOf": [
