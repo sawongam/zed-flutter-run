@@ -58,6 +58,7 @@ Routing:
 - Client requests go to the adapter unchanged, except `launch` and `attach` (rewritten), `terminate` and `disconnect` (held by `ShutdownCoordinator`) and `restart` (refused with an explanation for Dart sessions).
 - Adapter responses to injected requests are consumed. Responses to `terminate` and `disconnect` are held. All other adapter messages go to the client, and events also feed `SessionTracker`.
 - Proxy-made messages (notices, synthetic responses) go to the client as `output` events with the `[flutter_run]` prefix.
+- Adapter `output` events of category `stdout`, `stderr` or `console` pass through `OutputColorizer` (`output_colors.dart`), which adds ANSI colour line by line: logcat `E/` and `F/` lines red, `W/` yellow, `V/` and `D/` dimmed, Flutter error reports (from the `EXCEPTION CAUGHT BY` header to the closing `═` rule) and `Another exception was thrown:` red, and the rest of `stderr` red. Lines that already carry colour codes are left alone. A line split over two events keeps the colour of its start. `SessionTracker` still sees the original event. Colour is off when `NO_COLOR` is set (`ProxyOptions.colorOutput`) or the launch entry has `colorOutput: false`.
 
 Launch rewriting (`launch_rewriter.dart`): `LaunchRewriter.rewrite` removes the keys in `ownKeys`, turns `flutterMode` `profile` or `release` into `--profile` or `--release` in `toolArgs`, adds `-d <id>` from the device lookup order, defaults `cwd` and (Flutter launch) `program`, and checks attach arguments. It returns a `RewriteResult` with the new arguments, the removed keys (`ownConfig`), notes and an optional rejection. A rejected attach gets a failed response and never reaches the adapter.
 
@@ -192,7 +193,7 @@ All of this is under `cli/lib/src/`.
 | Module | Contents |
 |---|---|
 | `common/` | Version and protocol constants, `ExitCodes` and exceptions, `Clock`, `HostEnvironment`, paths and state directory, atomic file writes, `Logger`, `Console`, `Style` (ANSI colour that is a no-op when colour is off) |
-| `dap/` | The proxy, framing, `DapMessage`, launch rewriting, injected requests, `HotActions`, lifecycle, start-up watchdog, `ShutdownCoordinator`, notices |
+| `dap/` | The proxy, framing, `DapMessage`, launch rewriting, injected requests, `HotActions`, lifecycle, start-up watchdog, `ShutdownCoordinator`, notices, `OutputColorizer` |
 | `control/` | Control protocol and server, `ControlClient`, session file model and `SessionStore`, the `reload`, `restart` and `status` commands |
 | `sdk/` | `SdkResolver`, process start (`ManagedProcess`, `ProcessSpec`, `ProcessRunner`), process table and `killTree` |
 | `devices/` | Device and emulator listing, `DeviceStore`, the picker, the `devices`, `select-device` and `emulators` commands |

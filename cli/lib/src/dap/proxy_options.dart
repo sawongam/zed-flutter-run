@@ -58,6 +58,7 @@ class ProxyOptions {
     this.snapshotInterval = const Duration(seconds: 2),
     this.stableSnapshotInterval = const Duration(seconds: 20),
     this.timings = const ProxyTimings(),
+    this.colorOutput = true,
   });
 
   final DapKind kind;
@@ -89,4 +90,9 @@ class ProxyOptions {
 
   /// The remaining fixed waits.
   final ProxyTimings timings;
+
+  /// Whether the app's console output may be coloured. False when
+  /// `NO_COLOR` is set; the launch entry's `colorOutput` can only turn it
+  /// off further.
+  final bool colorOutput;
 }

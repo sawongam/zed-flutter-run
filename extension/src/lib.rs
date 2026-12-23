@@ -240,6 +240,7 @@ mod tests {
         "reloadOnSaveGlobs",
         "reloadOnSaveDebounceMs",
         "openDevTools",
+        "colorOutput",
     ];
 
     fn schema() -> Value {

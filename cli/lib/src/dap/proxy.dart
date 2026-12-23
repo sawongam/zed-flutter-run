@@ -13,6 +13,7 @@ import 'injected_requests.dart';
 import 'launch_rewriter.dart';
 import 'messages.dart';
 import 'notices.dart';
+import 'output_colors.dart';
 import 'proxy_options.dart';
 import 'proxy_state.dart';
 import 'session_phase.dart';
@@ -40,7 +41,8 @@ class DapProxy implements RequestInjector {
   }) : _adapter = adapter,
        _options = options,
        _clock = clock,
-       _log = logger ?? Logger.silent() {
+       _log = logger ?? Logger.silent(),
+       _colors = OutputColorizer(enabled: options.colorOutput) {
     _phase = SessionPhaseMachine(logger: _log);
     _tracker = SessionTracker(
       kind: options.kind,
@@ -92,6 +94,7 @@ class DapProxy implements RequestInjector {
   final Clock _clock;
   final Logger _log;
   final InjectedRequests _injected = InjectedRequests();
+  final OutputColorizer _colors;
   late final SessionTracker _tracker;
   late final FailureReporter _failures;
   late final SessionPhaseMachine _phase;
@@ -310,8 +313,19 @@ class DapProxy implements RequestInjector {
     for (final note in result.notes) {
       notice(note, NoticeLevel.warn);
     }
+    _applyColorSetting(result.ownConfig['colorOutput']);
     _tracker.launchRewritten(command, result);
     return <String, Object?>{...message.raw, 'arguments': result.arguments};
+  }
+
+  void _applyColorSetting(Object? value) {
+    final wanted = OutputColorizer.readSetting(value);
+    if (wanted == null) {
+      notice('Ignored colorOutput: expected true or false.', NoticeLevel.warn);
+      return;
+    }
+    // NO_COLOR wins over the launch entry.
+    _colors.enabled = _options.colorOutput && wanted;
   }
 
   Future<void> _failStartup(String reason) async {
@@ -355,7 +369,7 @@ class DapProxy implements RequestInjector {
   }
 
   void _onAdapterEvent(DapMessage event) {
-    _sendToClient(event.raw);
+    _sendToClient(_colors.apply(event.raw));
     final terminated = event.event == DapEvents.terminated;
     if (terminated) _coordinator.markTerminatedSeen();
     _tracker.onEvent(event);
